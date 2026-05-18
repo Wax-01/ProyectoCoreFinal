@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>LA PRUEBA</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&family=Exo+2:ital,wght@0,100;0,300;0,400;1,100&display=swap%27');
+ 
+  :root {
+    --bg: #050810;
+    --bg2: #080d1a;
+    --bg3: #0a1020;
+    --col1: #1a2540;
+    --col2: #243050;
+    --blue: #2a5caa;
+    --blue2: #3a7cdd;
+    --cold: #8ab4e0;
+    --text: #c8d8f0;
+    --text2: #7a9cc0;
+    --text3: #4a6a90;
+    --accent: #4a90e2;
+    --danger: #e24a4a;
+    --warm: #e09a4a;
+    --glitch: rgba(0,120,255,0.15);
+    --stat-bar: #1a3060;
+  }
+ 
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+ 
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 400;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+ 
+  #game {
+    max-width: 430px;
+    margin: 0 auto;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+  }
+ 
+  /* PANTALLAS */
+  .screen {
+    display: none;
+    flex-direction: column;
+    min-height: 100vh;
+    padding: 0;
+    animation: fadeIn 0.7s ease;
+  }
+  .screen.active { display: flex; }
+ 
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+ 
+  /* INTRO / PORTADA */
+  #screen-intro {
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(ellipse at 50% 30%, #0d1e3a 0%, var(--bg) 70%);
+    padding: 40px 24px;
+  }
+ 
+  .intro-logo {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+ 
+  .intro-logo .subtitle {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--text3);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+ 
+  .intro-logo h1 {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 52px;
+    font-weight: 100;
+    letter-spacing: 12px;
+    color: var(--cold);
+    line-height: 1;
+    text-shadow: 0 0 40px rgba(42,92,170,0.6);
+    position: relative;
+  }
+ 
+  .intro-logo h1::after {
+    content: 'LA PRUEBA';
+    position: absolute;
+    left: 2px;
+    top: 0;
+    color: var(--danger);
+    opacity: 0;
+    animation: glitch-title 8s infinite;
+  }
+ 
+  @keyframes glitch-title {
+    0%, 90%, 100% { opacity: 0; transform: translate(0); }
+    92% { opacity: 0.4; transform: translate(-3px, 0) skewX(-2deg); }
+    94% { opacity: 0; }
+    96% { opacity: 0.3; transform: translate(3px, 1px); }
+    98% { opacity: 0; }
+  }
+ 
+  .intro-logo .tagline {
+    font-size: 13px;
+    color: var(--text3);
+    letter-spacing: 2px;
+    margin-top: 16px;
+    font-weight: 300;
+  }
+ 
+  .hololine {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--blue), transparent);
+    margin: 32px 0;
+    position: relative;
+  }
+ 
+  .hololine::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 30%;
+    height: 5px;
+    background: var(--blue2);
+    filter: blur(4px);
+    animation: scan 3s linear infinite;
+  }
+ 
+  @keyframes scan {
+    0% { left: -30%; }
+    100% { left: 100%; }
+  }
+ 
+  .intro-text {
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.8;
+    text-align: center;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+ 
+  /* BOTONES */
+  .btn-primary {
+    width: 100%;
+    padding: 18px 24px;
+    background: transparent;
+    border: 1px solid var(--blue);
+    color: var(--cold);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+ 
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(42,92,170,0.2), transparent);
+    transition: left 0.4s ease;
+  }
+ 
+  .btn-primary:active { background: rgba(42,92,170,0.15); transform: scale(0.99); }
+  .btn-primary:active::before { left: 100%; }
+ 
+  .btn-choice {
+    width: 100%;
+    padding: 20px 20px;
+    background: rgba(10,16,32,0.8);
+    border: 1px solid var(--col2);
+    border-left: 3px solid var(--blue);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    margin-bottom: 10px;
+    position: relative;
+  }
+ 
+  .btn-choice:active {
+    background: rgba(42,92,170,0.1);
+    border-left-color: var(--blue2);
+    transform: translateX(4px);
+  }
+ 
+  .btn-choice .choice-meta {
+    font-size: 11px;
+    color: var(--text3);
+    margin-top: 6px;
+    font-family: 'Share Tech Mono', monospace;
+  }
+ 
+  /* PANTALLA DE JUEGO */
+  #screen-game {
+    flex-direction: column;
+  }
+ 
+  .game-header {
+    background: rgba(5,8,16,0.95);
+    border-bottom: 1px solid var(--col1);
+    padding: 12px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+ 
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+ 
+  .game-title-sm {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--text3);
+  }
+ 
+  .scene-num {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--blue2);
+  }
+ 
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+ 
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+ 
+  .stat-label {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--text3);
+    font-family: 'Share Tech Mono', monospace;
+    text-transform: uppercase;
+  }
+ 
+  .stat-bar-wrap {
+    height: 4px;
+    background: var(--stat-bar);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+  }
+ 
+  .stat-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+ 
+  .stat-val {
+    font-size: 9px;
+    color: var(--text2);
+    font-family: 'Share Tech Mono', monospace;
+    text-align: right;
+  }
+ 
+  /* ESCENA */
+  .game-content {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 24px 20px 40px;
+  }
+ 
+  .scene-location {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--blue2);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+ 
+  .scene-location::before {
+    content: '◆';
+    font-size: 8px;
+  }
+ 
+  .narrator-box {
+    background: rgba(8,13,26,0.6);
+    border-left: 2px solid var(--blue);
+    padding: 16px 16px;
+    margin-bottom: 20px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--text3);
+    line-height: 1.7;
+    position: relative;
+  }
+ 
+  .narrator-box::before {
+    content: 'SISTEMA // IA-7';
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--blue);
+    display: block;
+    margin-bottom: 8px;
+  }
+ 
+  .narrator-box.manipulative {
+    border-left-color: var(--danger);
+    color: rgba(200, 80, 80, 0.8);
+  }
+ 
+  .narrator-box.manipulative::before {
+    color: var(--danger);
+    content: 'SISTEMA // EVALUACIÓN ACTIVA';
+  }
+ 
+  .scene-text {
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--text);
+    margin-bottom: 24px;
+    font-weight: 300;
+  }
+ 
+  .scene-text em {
+    color: var(--cold);
+    font-style: normal;
+    font-weight: 400;
+  }
+ 
+  .scene-text .highlight {
+    color: var(--warm);
+  }
+ 
+  .npc-dialogue {
+    background: rgba(15,20,40,0.5);
+    border: 1px solid var(--col1);
+    border-radius: 2px;
+    padding: 14px 16px;
+    margin: 16px 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text);
+    position: relative;
+  }
+ 
+  .npc-name {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--text3);
+    font-family: 'Share Tech Mono', monospace;
+    margin-bottom: 6px;
+  }
+ 
+  .choices-section {
+    margin-top: 28px;
+  }
+ 
+  .choices-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--text3);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+ 
+  /* STAT CHANGE TOAST */
+  .stat-toast {
+    position: fixed;
+    right: 16px;
+    top: 120px;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    pointer-events: none;
+  }
+ 
+  .toast-item {
+    background: rgba(5,8,16,0.9);
+    border: 1px solid var(--col2);
+    padding: 6px 12px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    animation: toastAnim 2.5s forwards;
+    white-space: nowrap;
+  }
+ 
+  .toast-up { border-left: 2px solid #4ae24a; color: #4ae24a; }
+  .toast-down { border-left: 2px solid var(--danger); color: var(--danger); }
+ 
+  @keyframes toastAnim {
+    0% { opacity: 0; transform: translateX(20px); }
+    15% { opacity: 1; transform: translateX(0); }
+    70% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+ 
+  /* GLITCH OVERLAY */
+  .glitch-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    animation: glitchOverlay 0.2s forwards;
+  }
+ 
+  @keyframes glitchOverlay {
+    0% { background: transparent; }
+    30% { background: rgba(0,40,120,0.08); }
+    60% { background: rgba(120,0,0,0.04); }
+    100% { background: transparent; }
+  }
+ 
+  /* TRANSITION */
+  .transition-screen {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 16px;
+    animation: transAnim 1s forwards;
+  }
+ 
+  @keyframes transAnim {
+    0% { opacity: 1; }
+    100% { opacity: 0; pointer-events: none; }
+  }
+ 
+  .trans-text {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--text3);
+    animation: blink 0.5s step-end infinite;
+  }
+ 
+  @keyframes blink { 50% { opacity: 0; } }
+ 
+  /* FINAL SCREEN */
+  #screen-final {
+    justify-content: flex-start;
+    padding: 48px 24px 60px;
+    background: radial-gradient(ellipse at 50% 20%, #0a1830 0%, var(--bg) 70%);
+    overflow-y: auto;
+  }
+ 
+  .final-header {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--text3);
+    margin-bottom: 40px;
+    text-align: center;
+  }
+ 
+  .final-title {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 32px;
+    font-weight: 100;
+    color: var(--cold);
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+ 
+  .final-subtitle {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--text3);
+    text-align: center;
+    margin-bottom: 36px;
+    letter-spacing: 2px;
+  }
+ 
+  .final-text {
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--text2);
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+ 
+  .final-stats {
+    background: rgba(8,13,26,0.8);
+    border: 1px solid var(--col1);
+    padding: 20px;
+    margin: 32px 0;
+  }
+ 
+  .final-stats-title {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--blue2);
+    margin-bottom: 16px;
+  }
+ 
+  .final-stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(26,37,64,0.5);
+  }
+ 
+  .final-stat-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+ 
+  .final-stat-name {
+    font-size: 13px;
+    color: var(--text2);
+    letter-spacing: 1px;
+  }
+ 
+  .final-stat-val {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 14px;
+    font-weight: 600;
+  }
+ 
+  .final-quote {
+    border-left: 2px solid var(--blue);
+    padding: 16px 20px;
+    margin: 32px 0;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text3);
+    font-style: italic;
+  }
+ 
+  /* SCANLINES */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.03) 2px,
+      rgba(0,0,0,0.03) 4px
+    );
+    pointer-events: none;
+    z-index: 1000;
+  }
+ 
+  /* LOADING */
+  .loading-dots span {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--blue2);
+    border-radius: 50%;
+    margin: 0 3px;
+    animation: dotPulse 1.4s ease-in-out infinite;
+  }
+ 
+  .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+ 
+  @keyframes dotPulse {
+    0%, 80%, 100% { transform: scale(0.6); opacity: 0.3; }
+    40% { transform: scale(1); opacity: 1; }
+  }
+ 
+  .scroll-hint {
+    text-align: center;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--text3);
+    letter-spacing: 2px;
+    margin-top: 12px;
+    animation: fadeInOut 3s ease infinite;
+  }
+ 
+  @keyframes fadeInOut {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 1; }
+  }
+ 
+  .divider {
+    height: 1px;
+    background: var(--col1);
+    margin: 24px 0;
+  }
+ 
+  /* Warm color shift based on stats */
+  .env-warm { background: radial-gradient(ellipse at 50% 50%, rgba(40,20,5,0.4) 0%, transparent 70%) !important; }
+  .env-cold { background: radial-gradient(ellipse at 50% 50%, rgba(5,15,40,0.4) 0%, transparent 70%) !important; }
+ 
+  .image-placeholder {
+    width: 100%;
+    height: 120px;
+    background: linear-gradient(180deg, var(--bg2) 0%, var(--bg) 100%);
+    border: 1px solid var(--col1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+ 
+  .scene-visual {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+ 
+  .scene-icon {
+    font-size: 48px;
+    opacity: 0.15;
+    filter: blur(1px);
+  }
+ 
+  .scene-overlay-text {
+    position: absolute;
+    bottom: 12px;
+    left: 16px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--text3);
+  }
+</style>
+</head>
+<body>
+<div id="game">
+ 
+  <!-- TOAST CONTAINER -->
+<div class="stat-toast" id="toastContainer"></div>
+ 
+  <!-- PANTALLA INTRO -->
+<div class="screen active" id="screen-intro">
+<div class="intro-logo">
+<div class="subtitle">Evaluación Constante · Ciclo Infinito</div>
+<h1>LA PRUEBA</h1>
+<div class="tagline">¿Quién eres cuando nadie te mira?</div>
+</div>
+ 
+    <div class="hololine"></div>
+ 
+    <div class="intro-text">
+      En el año 2094, cada ciudadano es evaluado en tiempo real.<br><br>
+      Tu comportamiento, emociones, obediencia y aceptación social determinan tu lugar en la sociedad.<br><br>
+      Hoy es tu día de evaluación.
+</div>
+ 
+    <button class="btn-primary" onclick="startGame()">INICIAR EVALUACIÓN</button>
+<div class="scroll-hint">▼ DESLIZA PARA VER LAS OPCIONES ▼</div>
+</div>
+ 
+  <!-- PANTALLA DE JUEGO -->
+<div class="screen" id="screen-game">
+ 
+    <div class="game-header">
+<div class="header-top">
+<div class="game-title-sm">LA PRUEBA</div>
+<div class="scene-num" id="sceneNum">ESCENA 1 / 7</div>
+</div>
+<div class="stats-grid" id="statsGrid"></div>
+</div>
+ 
+    <div class="game-content" id="gameContent">
+<!-- contenido dinámico -->
+</div>
+</div>
+ 
+  <!-- PANTALLA FINAL -->
+<div class="screen" id="screen-final">
+<div class="final-header">EVALUACIÓN COMPLETADA · RESULTADO FINAL</div>
+<div class="final-title">REINICIO</div>
+<div class="final-subtitle">// FINAL 3 — INTEGRACIÓN AL SISTEMA //</div>
+ 
+    <div class="hololine"></div>
+ 
+    <div class="final-text" id="finalText"></div>
+ 
+    <div class="final-stats" id="finalStats"></div>
+ 
+    <div class="final-quote">
+      "El sistema no te destruyó. Te convirtió en sí mismo. Ahora tú eres La Prueba para los que vienen después. El ciclo continúa."
+</div>
+ 
+    <div class="final-text">
+      Mientras observas la primera pantalla de evaluación del nuevo candidato, reconoces algo en sus ojos: el mismo miedo que tú tenías. La misma necesidad de ser aceptado.<br><br>
+      Sonríes. Es una sonrisa aprendida. Calibrada. Perfecta.<br><br>
+<em style="color: var(--text3);">— FIN —</em>
+</div>
+ 
+    <div class="hololine"></div>
+ 
+    <button class="btn-primary" onclick="restartGame()" style="margin-top: 24px;">REINICIAR PRUEBA</button>
+</div>
+ 
+</div>
+ 
+<script>
+// ============================================
+// ESTADO DEL JUEGO
+// ============================================
+const state = {
+  scene: 0,
+  stats: {
+    autoestima:      60,
+    presionSocial:   20,
+    autenticidad:    70,
+    obediencia:      30,
+    ansiedad:        25,
+    libertad:        65
+  },
+  choices: [],
+  narratorMode: 'friendly' // friendly | neutral | manipulative
+};
+ 
+const statColors = {
+  autoestima:    '#4ae24a',
+  presionSocial: '#e24a4a',
+  autenticidad:  '#4a90e2',
+  obediencia:    '#e09a4a',
+  ansiedad:      '#e24a9a',
+  libertad:      '#4ae2c0'
+};
+ 
+const statNames = {
+  autoestima:    'AUTOESTIMA',
+  presionSocial: 'PRESIÓN SOC.',
+  autenticidad:  'AUTENTICIDAD',
+  obediencia:    'OBEDIENCIA',
+  ansiedad:      'ANSIEDAD',
+  libertad:      'LIBERTAD'
+};
+ 
+// ============================================
+// ESCENAS NARRATIVAS
+// ============================================
+const scenes = [
+ 
+  // ESCENA 0 — Orientación
+  {
+    id: 0,
+    sceneLabel: 'ESCENA 1 / 7',
+    location: 'Centro de Evaluación — Nivel 1 // 07:14 AM',
+    visual: '🏛',
+    narrator: {
+      mode: 'friendly',
+      text: 'Buenos días, Candidato. Bienvenido a La Prueba. Hoy es un día importante para ti. Estamos aquí para ayudarte a alcanzar tu máximo potencial. Solo sé tú mismo. ¿Listo?'
+    },
+    text: `La sala de espera tiene paredes de concreto pulido y luces frías que no proyectan sombras. Cuarenta sillas. Cuarenta personas que no se miran entre sí.
+ 
+Un número aparece en tu pecho, proyectado por un holograma invisible: <em>Candidato #2847</em>.
+ 
+Una pantalla enorme frente a ti muestra en tiempo real el pulso cardíaco de cada persona en la sala. El tuyo parece demasiado irregular.
+ 
+Un hombre de traje gris se detiene frente a ti.`,
+    dialogue: {
+      speaker: 'OFICIAL VAREN · Supervisor de Zona',
+      text: '"Los que no completan la evaluación son reasignados a servicios de baja eficiencia. No es un castigo. Es optimización. Que tengas un excelente día."'
+    },
+    choices: [
+      {
+        text: 'Asentir educadamente y sonreír aunque no quieras.',
+        meta: 'Conformidad social',
+        effects: { presionSocial: +10, autenticidad: -8, obediencia: +12, ansiedad: +5 }
+      },
+      {
+        text: 'Preguntar qué significa exactamente "reasignado".',
+        meta: 'Pensamiento crítico',
+        effects: { autenticidad: +10, libertad: +8, ansiedad: +12, presionSocial: +5 }
+      },
+      {
+        text: 'Ignorar al oficial y estudiar la sala en silencio.',
+        meta: 'Observación',
+        effects: { autenticidad: +6, obediencia: -5, libertad: +5 }
+      }
+    ]
+  },
+ 
+  // ESCENA 1 — La Cámara
+  {
+    id: 1,
+    sceneLabel: 'ESCENA 2 / 7',
+    location: 'Sala de Evaluación Psicológica — Nivel 2 // 09:30 AM',
+    visual: '🎭',
+    narrator: {
+      mode: 'friendly',
+      text: 'Excelente progreso, Candidato. Recuerda: esta evaluación mide quién eres en tu interior. Sé honesto. Sé auténtico. El sistema siempre puede ver la verdad.'
+    },
+    text: `Una habitación circular. Una silla en el centro. Quince cámaras apuntando desde ángulos distintos. Una pantalla muestra tu rostro en tiempo real, con vectores de análisis superpuestos sobre cada micro-expresión.
+ 
+La voz del sistema suena desde todas partes simultáneamente.
+ 
+<em>Tu puntuación de Confianza Expresiva está cayendo.</em> El número en tu pantalla baja en tiempo real. Necesitas demostrar que confías en el proceso.
+ 
+El sistema te pide que describa tu mayor inseguridad personal.`,
+    dialogue: {
+      speaker: 'SISTEMA IA-7 · Evaluador',
+      text: '"Los candidatos que no revelan vulnerabilidades auténticas reciben puntuaciones reducidas en el módulo de Transparencia Emocional. La honestidad es siempre recompensada. Siempre."'
+    },
+    choices: [
+      {
+        text: 'Revelar tu mayor inseguridad real, aunque sea doloroso.',
+        meta: 'Honestidad total',
+        effects: { autenticidad: +15, libertad: +8, autoestima: -10, ansiedad: +15 }
+      },
+      {
+        text: 'Inventar una inseguridad menor que suene convincente.',
+        meta: 'Gestión estratégica',
+        effects: { obediencia: +10, autenticidad: -15, presionSocial: +8, ansiedad: -5 }
+      },
+      {
+        text: 'Negarte a responder, alegando privacidad.',
+        meta: 'Resistencia',
+        effects: { libertad: +18, autenticidad: +12, obediencia: -20, presionSocial: +15, ansiedad: +20 }
+      }
+    ]
+  },
+ 
+  // ESCENA 2 — El Compañero
+  {
+    id: 2,
+    sceneLabel: 'ESCENA 3 / 7',
+    location: 'Corredor B — Zona de Descanso // 12:00 PM',
+    visual: '👤',
+    narrator: {
+      mode: 'neutral',
+      text: 'Estás avanzando bien, Candidato. Tus métricas de integración social son... observables. Cada interacción cuenta. Cada palabra es data. Recuérdalo.'
+    },
+    text: `En el corredor de descanso, una mujer se sienta a tu lado. Tiene ojeras profundas y dedos que no dejan de moverse. Se llama <em>Selin</em>. Es la candidata número 2846. La de antes de ti.
+ 
+Susurra que lleva tres intentos fallidos. Que si falla hoy, la "reasignarán" definitivamente. Que tiene una hija de siete años esperándola.
+ 
+Te pide que le compartas tus respuestas de la Sala Psicológica para calibrar las suyas.
+ 
+Sabes que el corredor tiene cámaras. Sabes que el sistema está escuchando.`,
+    dialogue: {
+      speaker: 'SELIN · Candidata #2846',
+      text: '"Por favor. Solo dime qué querían escuchar. No soy mala persona. Solo necesito pasar esta maldita prueba. Mi hija..."'
+    },
+    choices: [
+      {
+        text: 'Compartir tus respuestas. Arriesgar tu puntuación para ayudarla.',
+        meta: 'Solidaridad',
+        effects: { autenticidad: +20, libertad: +15, autoestima: +10, obediencia: -25, presionSocial: +10 }
+      },
+      {
+        text: 'Decirle que no puedes ayudarla pero que lo lamenta.',
+        meta: 'Empatía sin riesgo',
+        effects: { autenticidad: +5, ansiedad: +10, autoestima: -5 }
+      },
+      {
+        text: 'Reportar la conversación al sistema para ganar puntos.',
+        meta: 'Conformidad máxima',
+        effects: { obediencia: +30, presionSocial: -10, autenticidad: -25, autoestima: -20, libertad: -20 }
+      }
+    ]
+  },
+ 
+  // ESCENA 3 — La Humillación
+  {
+    id: 3,
+    sceneLabel: 'ESCENA 4 / 7',
+    location: 'Sala de Dinámica Grupal — Nivel 3 // 14:45 PM',
+    visual: '🔲',
+    narrator: {
+      mode: 'manipulative',
+      text: 'Candidato. Tu resistencia emocional está siendo evaluada en este momento. Aquellos que no pueden manejar la presión grupal rara vez progresan. El sistema espera adaptabilidad. No debilidad.'
+    },
+    text: `Doce candidatos en círculo. El Evaluador de Turno pide voluntarios para un ejercicio de "calibración de ego".
+ 
+Señalan a tres personas. Tú eres una de ellas. Te piden que te pares en el centro y que el grupo liste en voz alta tus defectos más evidentes basados en tu comportamiento de hoy.
+ 
+Es un ejercicio diseñado para medir tu respuesta emocional ante la crítica pública. El sistema registra tu frecuencia cardíaca, micro-expresiones y lenguaje corporal en tiempo real.
+ 
+<em>Tu puntuación de Resiliencia está siendo calculada.</em>
+ 
+La primera persona dice que parecías desconfiado. La segunda dice que tus respuestas eran evasivas. Una tercera no dice nada, solo mira al suelo.`,
+    dialogue: {
+      speaker: 'EVALUADOR TURNO 4 · Dr. Mehmet',
+      text: '"Recuerda, Candidato: recibir críticas sin reaccionar defensivamente es el marcador número uno de madurez psicológica integrada. El sistema premia a quienes saben absorber la verdad."'
+    },
+    choices: [
+      {
+        text: 'Aceptar todas las críticas, sonreír, agradecer al grupo.',
+        meta: 'Sumisión estratégica',
+        effects: { obediencia: +25, presionSocial: +15, autenticidad: -20, autoestima: -25, ansiedad: +10 }
+      },
+      {
+        text: 'Defender tus decisiones con calma y datos concretos.',
+        meta: 'Autodefensa racional',
+        effects: { autenticidad: +18, autoestima: +12, libertad: +10, presionSocial: +20, ansiedad: +15 }
+      },
+      {
+        text: 'Negarte a participar. Salir del centro del círculo.',
+        meta: 'Límite personal',
+        effects: { libertad: +25, autenticidad: +20, obediencia: -30, ansiedad: +25, presionSocial: +25 }
+      }
+    ]
+  },
+ 
+  // ESCENA 4 — La Oferta
+  {
+    id: 4,
+    sceneLabel: 'ESCENA 5 / 7',
+    location: 'Sala Privada — Sin Cámaras — Nivel 4 // 17:00 PM',
+    visual: '💼',
+    narrator: {
+      mode: 'manipulative',
+      text: 'Interesante. Has llegado más lejos de lo que muchos candidatos con tu perfil suelen llegar. El sistema ha notado... potencial. Cierto tipo de potencial. Muy específico.'
+    },
+    text: `Una mujer de cabello blanco y uniforme sin insignias te espera en una sala que no aparece en el mapa del edificio.
+ 
+Dice que representa a los que <em>administran</em> La Prueba, no los que la diseñan. Que hay una diferencia importante.
+ 
+Te ofrece pasar directamente. Sin más evaluaciones. Sin el módulo final. Solo tienes que firmar un acuerdo de "participación voluntaria en la administración del ciclo evaluativo de próxima generación".
+ 
+En términos simples: trabajar para ellos. Evaluar a otros candidatos. Convertirte en parte del sistema desde adentro.
+ 
+"Todos llegamos aquí de alguna manera", dice, con una sonrisa que no llega a sus ojos.`,
+    dialogue: {
+      speaker: 'SUPERVISORA IVANEK · División Interna',
+      text: '"No tienes que responder ahora. Pero considera esto: ¿qué diferencia hay entre sobrevivir el sistema y convertirte en él? Al final, todos encontramos nuestro lugar. ¿No es eso libertad?"'
+    },
+    choices: [
+      {
+        text: 'Rechazar la oferta. Quieres pasar la prueba por tus propios medios.',
+        meta: 'Integridad',
+        effects: { libertad: +20, autenticidad: +15, autoestima: +15, ansiedad: +20 }
+      },
+      {
+        text: 'Aceptar. Ya estás demasiado dentro para salir.',
+        meta: 'Rendición',
+        effects: { obediencia: +35, presionSocial: -10, autenticidad: -30, libertad: -35, autoestima: -20 }
+      },
+      {
+        text: 'Pedir tiempo para pensarlo. No comprometerte todavía.',
+        meta: 'Ambigüedad',
+        effects: { ansiedad: +15, autoestima: -5, obediencia: +5, autenticidad: -5 }
+      }
+    ]
+  },
+ 
+  // ESCENA 5 — El Espejo
+  {
+    id: 5,
+    sceneLabel: 'ESCENA 6 / 7',
+    location: 'Módulo de Introspección — Nivel 5 // 20:30 PM',
+    visual: '🪞',
+    narrator: {
+      mode: 'manipulative',
+      text: 'Candidato. Te has mantenido aquí durante catorce horas. Eso ya es notable. El sistema reconoce tu resistencia. Tu persistencia. Tu... necesidad. Todos tenemos una necesidad. La tuya es visible.'
+    },
+    text: `La última sala antes del resultado final. Una habitación completamente blanca. Un espejo del tamaño completo de una pared.
+ 
+No hay cámaras visibles. Pero hay una pantalla que muestra en tiempo real las estadísticas acumuladas de todo tu día. Cada decisión. Cada hesitación. Cada momento donde dudaste.
+ 
+El sistema te habla desde dentro del espejo. O quizás eres tú mismo.
+ 
+<em>"¿Cuánto de lo que hiciste hoy fue realmente tú?"</em>
+ 
+Tienes una última decisión antes del resultado final.`,
+    dialogue: {
+      speaker: 'VOZ DEL ESPEJO · Origen desconocido',
+      text: '"No hay respuesta correcta aquí. Solo hay tu respuesta. Y tu respuesta ya ha sido registrada antes de que la des. El sistema siempre va un paso adelante. Siempre."'
+    },
+    choices: [
+      {
+        text: 'Decir en voz alta: "Soy más que mis estadísticas."',
+        meta: 'Afirmación de identidad',
+        effects: { autenticidad: +20, libertad: +20, autoestima: +20, ansiedad: -10 }
+      },
+      {
+        text: 'Silencio. Observar tu propio reflejo sin decir nada.',
+        meta: 'Contemplación',
+        effects: { autenticidad: +10, ansiedad: -15, libertad: +10 }
+      },
+      {
+        text: 'Preguntar qué necesitas hacer para obtener el puntaje más alto.',
+        meta: 'Rendición final',
+        effects: { obediencia: +25, presionSocial: +15, libertad: -25, autenticidad: -20, autoestima: -15 }
+      }
+    ]
+  },
+ 
+  // ESCENA 6 — El Resultado
+  {
+    id: 6,
+    sceneLabel: 'ESCENA 7 / 7',
+    location: 'Sala de Resultados — Nivel 0 // 23:59 PM',
+    visual: '📋',
+    narrator: {
+      mode: 'manipulative',
+      text: 'La evaluación ha concluido, Candidato #2847. Tus datos han sido procesados, analizados y catalogados. Lo que eres ha quedado registrado. Ya no puedes cambiarlo. Solo puedes aceptarlo. O convertirte en otra cosa.'
+    },
+    text: `La sala final. La misma que la primera, pero ahora está vacía. Solo quedan tú y la pantalla principal.
+ 
+Tu evaluación completa aparece en el holograma. Miles de datos. Cada micro-decisión del día traducida en números.
+ 
+Al final, un mensaje:
+ 
+<em>"Candidato #2847 — Perfil Completado. Clasificación: ADMINISTRADOR."</em>
+ 
+No "Aprobado". No "Rechazado". <em>Administrador.</em>
+ 
+La Supervisora Ivanek entra por la puerta. Esta vez su sonrisa llega a sus ojos.
+ 
+"Bienvenido al otro lado."`,
+    dialogue: {
+      speaker: 'SUPERVISORA IVANEK',
+      text: '"¿Sabes qué es lo fascinante, #2847? No importa cómo llegaste aquí. Si resististe o cediste, si fuiste auténtico o estratégico... todos los caminos llevan al mismo lugar cuando el sistema te necesita. Mañana, tú eres La Prueba para otros."'
+    },
+    choices: [
+      {
+        text: 'Ver el resultado final.',
+        meta: 'Continuar → Final',
+        effects: { obediencia: +5 },
+        isFinal: true
+      }
+    ]
+  }
+ 
+];
+ 
+// ============================================
+// FUNCIONES DEL JUEGO
+// ============================================
+ 
+function clamp(val) {
+  return Math.max(0, Math.min(100, val));
+}
+ 
+function renderStats() {
+  const grid = document.getElementById('statsGrid');
+  const keys = Object.keys(state.stats);
+  grid.innerHTML = keys.map(k => {
+    const val = Math.round(state.stats[k]);
+    return `
+<div class="stat-item">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div class="stat-label">${statNames[k]}</div>
+<div class="stat-val">${val}%</div>
+</div>
+<div class="stat-bar-wrap">
+<div class="stat-bar-fill" style="width:${val}%;background:${statColors[k]}44;border:none;box-shadow:0 0 4px ${statColors[k]}66">
+</div>
+</div>
+</div>
+    `;
+  }).join('');
+}
+ 
+function showStatToast(effects) {
+  const container = document.getElementById('toastContainer');
+  container.innerHTML = '';
+  const entries = Object.entries(effects).slice(0,4);
+  entries.forEach(([key, val]) => {
+    if (val === 0) return;
+    const cls = val > 0 ? 'toast-up' : 'toast-down';
+    const sign = val > 0 ? '+' : '';
+    const div = document.createElement('div');
+    div.className = `toast-item ${cls}`;
+    div.textContent = `${statNames[key]} ${sign}${val}`;
+    container.appendChild(div);
+    setTimeout(() => div.remove(), 2500);
+  });
+}
+ 
+function applyEffects(effects) {
+  Object.entries(effects).forEach(([key, val]) => {
+    if (state.stats[key] !== undefined) {
+      state.stats[key] = clamp(state.stats[key] + val);
+    }
+  });
+}
+ 
+function getNarratorMode() {
+  const obediencia = state.stats.obediencia;
+  const libertad = state.stats.libertad;
+  if (state.scene <= 1) return 'friendly';
+  if (state.scene <= 3) return 'neutral';
+  return 'manipulative';
+}
+ 
+function triggerGlitch() {
+  const el = document.createElement('div');
+  el.className = 'glitch-overlay';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 300);
+}
+ 
+function showTransition(cb) {
+  const el = document.createElement('div');
+  el.className = 'transition-screen';
+  el.innerHTML = `
+<div class="loading-dots"><span></span><span></span><span></span></div>
+<div class="trans-text">PROCESANDO DATOS...</div>
+  `;
+  document.body.appendChild(el);
+  setTimeout(() => {
+    el.remove();
+    cb();
+  }, 1000);
+}
+ 
+function renderScene(sceneIdx) {
+  const scene = scenes[sceneIdx];
+  if (!scene) { showFinal(); return; }
+ 
+  document.getElementById('sceneNum').textContent = scene.sceneLabel;
+ 
+  const narMode = getNarratorMode();
+  const narClass = narMode === 'manipulative' ? 'manipulative' : '';
+ 
+  // Color ambiental basado en estadísticas
+  const autenticidad = state.stats.autenticidad;
+  let ambientStyle = '';
+  if (autenticidad > 60) {
+    ambientStyle = 'background: linear-gradient(180deg, #070d1e 0%, #050810 100%)';
+  } else if (autenticidad > 30) {
+    ambientStyle = 'background: linear-gradient(180deg, #0a0a15 0%, #050810 100%)';
+  } else {
+    ambientStyle = 'background: linear-gradient(180deg, #100808 0%, #050810 100%)';
+  }
+ 
+  const choicesHTML = scene.choices.map((c, i) => `
+<button class="btn-choice" onclick="makeChoice(${sceneIdx}, ${i})">
+      ${c.text}
+<div class="choice-meta">// ${c.meta}</div>
+</button>
+  `).join('');
+ 
+  document.getElementById('gameContent').innerHTML = `
+<div style="${ambientStyle}; padding: 24px 20px 40px; min-height: 100%;">
+<div class="scene-location">${scene.location}</div>
+ 
+      <div class="image-placeholder">
+<div class="scene-icon">${scene.visual}</div>
+<div class="scene-overlay-text">FEED VISUAL · CAM-${sceneIdx+1}</div>
+</div>
+ 
+      <div class="narrator-box ${narClass}">
+        ${scene.narrator.text}
+</div>
+ 
+      <div class="scene-text">${scene.text.replace(/\n\n/g, '<br><br>')}</div>
+ 
+      ${scene.dialogue ? `
+<div class="npc-dialogue">
+<div class="npc-name">${scene.dialogue.speaker}</div>
+          ${scene.dialogue.text}
+</div>
+      ` : ''}
+ 
+      <div class="divider"></div>
+ 
+      <div class="choices-section">
+<div class="choices-label">↓ SELECCIONA UNA ACCIÓN</div>
+        ${choicesHTML}
+</div>
+ 
+      <div class="scroll-hint" style="margin-top:20px">▼ DESPLAZA PARA VER TODAS LAS OPCIONES ▼</div>
+</div>
+  `;
+ 
+  // Scroll al inicio
+  document.getElementById('gameContent').scrollTop = 0;
+  renderStats();
+}
+ 
+function makeChoice(sceneIdx, choiceIdx) {
+  const scene = scenes[sceneIdx];
+  const choice = scene.choices[choiceIdx];
+ 
+  state.choices.push({ scene: sceneIdx, choice: choiceIdx, text: choice.text });
+ 
+  showStatToast(choice.effects);
+  applyEffects(choice.effects);
+  triggerGlitch();
+ 
+  if (choice.isFinal) {
+    showTransition(() => showFinal());
+    return;
+  }
+ 
+  state.scene++;
+  showTransition(() => {
+    renderScene(state.scene);
+    renderStats();
+  });
+}
+ 
+// ============================================
+// FINAL
+// ============================================
+function showFinal() {
+  document.getElementById('screen-game').classList.remove('active');
+  document.getElementById('screen-final').classList.add('active');
+ 
+  const s = state.stats;
+ 
+  // Texto narrativo basado en estadísticas
+  let finalNarrative = '';
+ 
+  if (s.libertad > 60 && s.autenticidad > 60) {
+    finalNarrative = `Luchaste por ser auténtico. Cuestionaste. Resististe. Y sin embargo, aquí estás.<br><br>
+El sistema no te doblegó con fuerza. Lo hizo con tiempo, con cansancio, con la acumulación de pequeñas decisiones que parecían razonables una por una.<br><br>
+Llevas las marcas de alguien que intentó ser libre dentro de una jaula diseñada para parecer abierta.`;
+  } else if (s.obediencia > 60 && s.autenticidad < 40) {
+    finalNarrative = `Te adaptaste. Sobreviviste. Eso es lo que el sistema llama "éxito".<br><br>
+Cada vez que cediste un poco, el costo parecía pequeño. Cada sonrisa estratégica, cada silencio calculado, cada "sí" que no creías... todos tenían sentido en el momento.<br><br>
+Ahora miras atrás y no puedes distinguir dónde terminabas tú y dónde empezaba el sistema.`;
+  } else {
+    finalNarrative = `Estuviste en el filo. Entre quien eras y quien el sistema necesitaba que fueras.<br><br>
+Tomaste decisiones difíciles, algunas que te enorgullecen, otras que preferirías no recordar. Ninguna fue perfecta. Ninguna fue simple.<br><br>
+Eso, quizás, es lo más humano de todo esto.`;
+  }
+ 
+  document.getElementById('finalText').innerHTML = finalNarrative;
+ 
+  // Estadísticas finales
+  const statsHTML = Object.entries(state.stats).map(([k, v]) => {
+    const val = Math.round(v);
+    let color = statColors[k];
+    return `
+<div class="final-stat-row">
+<div class="final-stat-name">${statNames[k]}</div>
+<div class="final-stat-val" style="color:${color}">${val}%</div>
+</div>
+    `;
+  }).join('');
+ 
+  document.getElementById('finalStats').innerHTML = `
+<div class="final-stats-title">RESUMEN ESTADÍSTICO · EVALUACIÓN #2847</div>
+    ${statsHTML}
+  `;
+}
+ 
+// ============================================
+// INICIO / REINICIO
+// ============================================
+function startGame() {
+  document.getElementById('screen-intro').classList.remove('active');
+  document.getElementById('screen-game').classList.add('active');
+  renderScene(0);
+}
+ 
+function restartGame() {
+  state.scene = 0;
+  state.stats = {
+    autoestima: 60,
+    presionSocial: 20,
+    autenticidad: 70,
+    obediencia: 30,
+    ansiedad: 25,
+    libertad: 65
+  };
+  state.choices = [];
+  state.narratorMode = 'friendly';
+ 
+  document.getElementById('screen-final').classList.remove('active');
+  document.getElementById('screen-intro').classList.add('active');
+}
+</script>
+</body>
+</html>
